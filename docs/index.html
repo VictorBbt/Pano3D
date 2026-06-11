@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Pano3D: Unified 3D Reconstruction and Panoptic Segmentation">
+  <meta name="keywords" content="Pano3D, 3D Reconstruction, Panoptic Segmentation, ViT">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pano3D: Unified 3D Reconstruction and Panoptic Segmentation</title>
+
+  <!-- Load Bulma CSS and FontAwesome directly from the web so it always works -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  
+  <!-- If you have the nerfies index.css, it will load here -->
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="icon" href="static/images/Pano3D_logo.png">
+
+  <style>
+    /* Your GIF Mosaic CSS */
+    .gif-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px; 
+      width: 100%;
+      margin: 0 auto;
+    }
+    .gif-mosaic img, .gif-mosaic video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      object-fit: cover; 
+    }
+    @media (max-width: 768px) {
+      .gif-mosaic {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <!-- Navbar content remains the same... -->
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="#">
+      <span class="icon"><i class="fas fa-home"></i></span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <!-- REMOVED border-radius: 50% so your cube logo isn't cropped -->
+          <img src="static/images/Pano3D_logo.png" style="width:20%; max-width:150px; object-fit: contain; margin-bottom: 20px;"/>
+          <h1 class="title is-1 publication-title">Pano3D: Unified 3D Reconstruction and Panoptic Segmentation</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="#">Victor Barberteguy</a><sup>1,2</sup>,</span>
+            <span class="author-block">
+              <a href="#">Ahmet Iscen</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="#">Mathilde Caron</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="#">Alireza Fathi</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="#">Gül Varol</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="#">Cordelia Schmid</a><sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Google DeepMind</span>
+            <span class="author-block"><sup>2</sup>LIGM, École des Ponts, IP Paris, Univ Gustave Eiffel, CNRS</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body has-text-centered">
+      
+      <!-- The HTML Mosaic for 3 GIFs -->
+      <div class="gif-mosaic">
+        <img src="static/images/rgb_desk.gif" alt="Desk Gif RGB" />
+        <img src="static/images/sem_desk.gif" alt="Desk Gif SEM" />
+        <img src="static/images/inst_desk.gif" alt="Desk Gif INST" />
+      </div>
+
+      <h2 class="subtitle has-text-centered" style="margin-top: 20px;">
+         Pano3D jointly reconstructs a dense 3D point cloud (left) and predicts consistent semantic (middle) and instance (right) masks from a sequence of unposed RGB frames in a single feedforward pass.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent advances in 3D feedforward reconstruction neural networks have achieved remarkable success in dense reconstruction from images without any camera parameters. Yet, equipping these models with robust semantic understanding remains an open problem. Here we introduce an approach that performs 3D reconstruction and 3D panoptic segmentation in a unified framework.
+          </p>
+          <p>
+            <span class="dnerf">Pano3D</span> builds on existing 3D reconstruction models and augments them with a set-based mask decoder. The approach is jointly trained with a geometric and semantic loss, which are shown to be mutually beneficial. More precisely, the features are initialized from the geometric information and then fine-tuned to capture jointly geometry and semantics. We demonstrate the generality of our approach by successfully applying our framework both to online and all-to-all attention reconstruction backbones.
+          </p>
+          <p>
+            Our method achieves state-of-the-art performance in 3D panoptic segmentation across ScanNet, ScanNet200, and ScanNet++ datasets. Ablation studies show that such joint training of a unified model equips 3D feedforward reconstruction neural networks with panoptic segmentation and yields mutually beneficial improvements.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Paper Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="method-figure" style="margin-bottom: 20px;">
+          <img src="static/images/overview_final.png" />
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Pano3D eliminates heuristic clustering algorithms in favor of a natively differentiable, query-based panoptic head appended to a multi-view reconstruction backbone. By fusing features from the encoder with the final cross-view decoder features, we build representations that are both precise and scene-aware. Learnable object queries track unique 3D instances across the sequence. 
+          </p>
+          <p>
+            Crucially, we fine-tune the multi-view decoder on both 3D reconstruction and panoptic segmentation jointly. This ensures that semantic gradients act as an implicit structural regularizer, grouping pixels into discrete entities without degrading geometric fidelity. We demonstrate improvement across two different geometry backbones, namely MUSt3R (Cabon et al., CVPR 2025) and Pi3 (Wang et al., ICLR 2026).
+          </p>
+        </div>
+        <div class="method-figure">
+          <img src="static/images/detailed_archi_final.png" />
+        </div>
+      </div>
+    </div>
+    <!--/ Paper Method. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop is-centered">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Results</h2>
+        
+        <!-- Benefits of Joint Training. -->
+        <h3 class="title is-4">Benefits of Joint Training</h3>
+        <div class="content has-text-justified">
+          <p>
+            Confidence maps demonstrating how joint training modifies geometric understanding. The fine-tuned Pano3D model actively highlights ambiguous areas like glass windows and reinforces confidence on object centers despite shadows or reflections compared to the frozen baseline.
+          </p>
+        </div>
+        
+        <div class="has-text-centered" style="margin-bottom: 40px;">
+          <img src="static/images/joint_finetuning_both.png"
+               class="interpolation-image"
+               alt="Benefits of Joint Training"/>
+        </div>
+        <!--/ Benefits of Joint Training. -->
+
+        <!-- Qualitative Examples. -->
+        <h3 class="title is-4">3D Reconstruction and Segmentation</h3>
+        <div class="has-text-centered" style="margin-bottom: 40px;">
+          <img src="static/images/combined_scannetpp.png"
+                 class="interpolation-image"
+                 style="margin-bottom: 20px;"
+                 alt="3D Reconstruction and Panoptic Segmentation"/>
+                 
+          <img src="static/images/combined_sofas_pi3.png"
+                 class="interpolation-image"
+                 alt="Open-Vocabulary Queries"/>
+        </div>
+        <!--/ Qualitative Examples. -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Use Pano3D in your own project</h2>
+        <div class="content has-text-justified">
+<pre><code>Coming soon...
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{barberteguy2025pano3d,
+  author    = {Barberteguy, Victor and Iscen, Ahmet and Caron, Mathilde and Fathi, Alireza and Varol, G{\"u}l and Schmid, Cordelia},
+  title     = {Pano3D: Unified 3D Reconstruction and Panoptic Segmentation},
+  journal   = {arXiv preprint},
+  year      = {2026},
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="#">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="#" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow the <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
+            we just ask that you link back to this page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not want on your website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
